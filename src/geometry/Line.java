@@ -1,6 +1,6 @@
 package geometry;
 
-public class Line implements LengthMeasurable {
+public class Line implements LengthMeasurable, Cloneable {
     private Point start;
     private Point end;
 
@@ -55,6 +55,18 @@ public class Line implements LengthMeasurable {
     @Override
     public int hashCode() {
         return start.hashCode() + end.hashCode();
+    }
+
+    @Override
+    public Line clone() {
+        try {
+            Line copy = (Line) super.clone();
+            copy.start = start.clone();
+            copy.end = end.clone();
+            return copy;
+        } catch (CloneNotSupportedException error) {
+            throw new AssertionError(error);
+        }
     }
 
     @Override

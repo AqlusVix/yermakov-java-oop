@@ -1,6 +1,6 @@
 package fraction;
 
-public final class Fraction extends Number {
+public final class Fraction extends Number implements Cloneable {
     private final int numerator;
     private final int denominator;
 
@@ -92,6 +92,15 @@ public final class Fraction extends Number {
     @Override
     public int hashCode() {
         return 31 * numerator + denominator;
+    }
+
+    @Override
+    public Fraction clone() {
+        try {
+            return (Fraction) super.clone();
+        } catch (CloneNotSupportedException error) {
+            throw new AssertionError(error);
+        }
     }
 
     @Override

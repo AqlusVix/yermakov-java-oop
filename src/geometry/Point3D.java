@@ -27,6 +27,11 @@ public final class Point3D extends Point {
     }
 
     @Override
+    public Point3D clone() {
+        return (Point3D) super.clone();
+    }
+
+    @Override
     public String toString() {
         return "{" + getX() + ";" + getY() + ";" + z + "}";
     }

@@ -1,6 +1,6 @@
 package geometry;
 
-public sealed class Point permits Point3D {
+public sealed class Point implements Cloneable permits Point3D {
     private int x;
     private int y;
 
@@ -36,6 +36,15 @@ public sealed class Point permits Point3D {
     @Override
     public int hashCode() {
         return 31 * x + y;
+    }
+
+    @Override
+    public Point clone() {
+        try {
+            return (Point) super.clone();
+        } catch (CloneNotSupportedException error) {
+            throw new AssertionError(error);
+        }
     }
 
     @Override

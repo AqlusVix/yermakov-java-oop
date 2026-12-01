@@ -193,5 +193,23 @@ public class Main {
         System.out.println("Замкнутая равна явно замкнутой: "
                 + closedTriangle.equals(explicitClosure));
         //5.1.4
+
+        //5.2.2
+        Point originalPoint = new Point(2, 3);
+        Point copiedPoint = originalPoint.clone();
+        originalPoint.setX(10);
+        System.out.println("Точка и копия после изменения оригинала: "
+                + originalPoint + ", " + copiedPoint);
+        Point3D copied3D = new Point3D(1, 2, 3).clone();
+        System.out.println("Копия трехмерной точки: " + copied3D);
+        //5.2.2
+
+        //5.2.3
+        Line originalLine = new Line(1, 2, 3, 4);
+        Line copiedLine = originalLine.clone();
+        originalLine.setStart(10, 20);
+        System.out.println("Линия и копия после изменения оригинала: "
+                + originalLine + ", " + copiedLine);
+        //5.2.3
     }
 }

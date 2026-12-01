@@ -40,5 +40,12 @@ public class Main {
         System.out.println("Одинаковые дроби: "
                 + new Fraction(1, 2).equals(new Fraction(2, 4)));
         //5.1.1
+
+        //5.2.1
+        Fraction original = new Fraction(3, 5);
+        Fraction copy = original.clone();
+        System.out.println("Копия дроби равна оригиналу: " + copy.equals(original)
+                + ", отдельный объект: " + (copy != original));
+        //5.2.1
     }
 }
