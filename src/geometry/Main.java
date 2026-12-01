@@ -13,17 +13,17 @@ public class Main {
         //1.1.1
 
         //1.2.1
-        Line l1 = new Line(1, 3, 23, 8);
-        Line l2 = new Line(5, 10, 25, 10);
-        Line l3 = new Line(l1.getStart(), l2.getEnd());
+        Line<Point> l1 = new Line<>(new Point(1, 3), new Point(23, 8));
+        Line<Point> l2 = new Line<>(new Point(5, 10), new Point(25, 10));
+        Line<Point> l3 = new Line<>(l1.getStart(), l2.getEnd());
 
         System.out.println(l1);
         System.out.println(l2);
         System.out.println(l3);
 
         // После 1.6.6 линии хранят копии точек, поэтому изменения независимы.
-        l1.setStart(2, 3);
-        l2.setEnd(25, 12);
+        l1.setStart(new Point(2, 3));
+        l2.setEnd(new Point(25, 12));
         System.out.println("После изменения первых линий: " + l3);
 
         // Замена точки первой линии тоже не меняет третью.
@@ -57,9 +57,9 @@ public class Main {
         //1.4.1
 
         //1.4.2
-        Line line1 = new Line(new Point(1, 3), new Point(23, 8));
-        Line line2 = new Line(5, 10, 25, 10);
-        Line line3 = new Line(line1.getStart(), line2.getEnd());
+        Line<Point> line1 = new Line<>(new Point(1, 3), new Point(23, 8));
+        Line<Point> line2 = new Line<>(new Point(5, 10), new Point(25, 10));
+        Line<Point> line3 = new Line<>(line1.getStart(), line2.getEnd());
         System.out.println(line1);
         System.out.println(line2);
         System.out.println(line3);
@@ -73,7 +73,7 @@ public class Main {
         //1.4.3
 
         //1.5.3
-        Line measuredLine = new Line(1, 1, 10, 15);
+        Line<Point> measuredLine = new Line<>(new Point(1, 1), new Point(10, 15));
         System.out.println("Длина " + measuredLine + ": " + measuredLine.getLength());
         //1.5.3
 
@@ -114,14 +114,14 @@ public class Main {
 
         //1.6.6
         Point commonPoint = new Point(1, 1);
-        Line separateFirst = new Line(commonPoint, new Point(4, 4));
-        Line separateSecond = new Line(commonPoint, new Point(5, 5));
+        Line<Point> separateFirst = new Line<>(commonPoint, new Point(4, 4));
+        Line<Point> separateSecond = new Line<>(commonPoint, new Point(5, 5));
         commonPoint.setX(99);
         Point returnedPoint = separateFirst.getStart();
         returnedPoint.setY(99);
         System.out.println("Линии после изменения внешних точек: "
                 + separateFirst + "; " + separateSecond);
-        separateFirst.setStart(2, 2);
+        separateFirst.setStart(new Point(2, 2));
         System.out.println("После изменения первой линии: "
                 + separateFirst + "; " + separateSecond);
         //1.6.6
@@ -141,7 +141,7 @@ public class Main {
         //2.1.5
 
         //2.3.5
-        Line lengthLine = new Line(0, 0, 3, 4);
+        Line<Point> lengthLine = new Line<>(new Point(0, 0), new Point(3, 4));
         Polyline lengthPolyline = new Polyline(List.of(
                 new Point(0, 0), new Point(0, 3), new Point(4, 3)));
         System.out.println("Сумма длин: " + GeometryUtils.totalLength(
@@ -179,7 +179,7 @@ public class Main {
 
         //5.1.3
         System.out.println("Обратные линии равны: "
-                + new Line(1, 2, 3, 4).equals(new Line(3, 4, 1, 2)));
+                + new Line<>(new Point(1, 2), new Point(3, 4)).equals(new Line<>(new Point(3, 4), new Point(1, 2))));
         //5.1.3
 
         //5.1.4
@@ -205,11 +205,18 @@ public class Main {
         //5.2.2
 
         //5.2.3
-        Line originalLine = new Line(1, 2, 3, 4);
-        Line copiedLine = originalLine.clone();
-        originalLine.setStart(10, 20);
+        Line<Point> originalLine = new Line<>(new Point(1, 2), new Point(3, 4));
+        Line<Point> copiedLine = originalLine.clone();
+        originalLine.setStart(new Point(10, 20));
         System.out.println("Линия и копия после изменения оригинала: "
                 + originalLine + ", " + copiedLine);
         //5.2.3
+
+        //6.1.5
+        Line<Point3D> spatialLine = new Line<>(
+                new Point3D(1, 2, 3), new Point3D(4, 6, 8));
+        System.out.println("Трехмерная линия: " + spatialLine);
+        System.out.println("Длина трехмерной линии: " + spatialLine.getLength());
+        //6.1.5
     }
 }

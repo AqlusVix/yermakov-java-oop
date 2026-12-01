@@ -32,7 +32,7 @@ public class Polyline implements LengthMeasurable {
     public int getLength() {
         int length = 0;
         for (int i = 1; i < points.size(); i++) {
-            length += new Line(points.get(i - 1), points.get(i)).getLength();
+            length += new Line<>(points.get(i - 1), points.get(i)).getLength();
         }
         return length;
     }

@@ -114,5 +114,11 @@ public class Main {
         System.out.println("Студенты с одинаковым средним баллом равны: "
                 + equalFirst.equals(equalSecond));
         //5.1.6
+
+        //6.1.4
+        Student excellent = new Student("Отличник", 5, 5);
+        Student average = new Student("Середняк", 3, 4);
+        System.out.println("Сравнение студентов: " + excellent.compare(average));
+        //6.1.4
     }
 }

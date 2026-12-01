@@ -1,10 +1,11 @@
 package student;
 
+import generics.ComparableEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class Student {
+public class Student implements ComparableEntity<Student> {
     private String name;
     private List<Integer> grades;
     private final GradeRule gradeRule;
@@ -93,6 +94,11 @@ public class Student {
     @Override
     public int hashCode() {
         return Objects.hash(name, getAverageGrade());
+    }
+
+    @Override
+    public int compare(Student other) {
+        return Double.compare(getAverageGrade(), other.getAverageGrade());
     }
 
     @Override
