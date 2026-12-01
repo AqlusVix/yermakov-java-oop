@@ -16,6 +16,10 @@ public class Box<T> {
         return result;
     }
 
+    public T peek() {
+        return value;
+    }
+
     public boolean isFilled() {
         return value != null;
     }
