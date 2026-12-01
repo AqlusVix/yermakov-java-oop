@@ -4,7 +4,9 @@ import geometry.Line;
 import geometry.Point;
 import geometry.Point3D;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Main {
     public static void main() {
@@ -71,6 +73,73 @@ public class Main {
         WildcardUtils.fillNumbers(numberList);
         System.out.println("Чисел в списках: " + integerList.size() + ", " + numberList.size());
         //6.2.4
+
+        List<String> words = List.of("qwerty", "asdfg", "zx");
+        List<Integer> values = List.of(1, -3, 7);
+        List<int[]> arrays = List.of(new int[]{1, 5, 2}, new int[]{-3, -1}, new int[]{7, 4});
+
+        //6.3.1
+        System.out.println("Длины строк: " + GenericMethods.map(words, String::length));
+        System.out.println("Модули чисел: " + GenericMethods.map(values, Math::abs));
+        System.out.println("Максимумы массивов: " + GenericMethods.map(arrays, array -> {
+            int maximum = array[0];
+            for (int number : array) {
+                if (number > maximum) maximum = number;
+            }
+            return maximum;
+        }));
+        //6.3.1
+
+        //6.3.2
+        System.out.println("Строки длиной от 3: "
+                + GenericMethods.filter(words, word -> word.length() >= 3));
+        System.out.println("Положительные числа: "
+                + GenericMethods.filter(values, number -> number > 0));
+        System.out.println("Массивы без положительных чисел: "
+                + GenericMethods.filter(arrays, array -> {
+                    for (int number : array) {
+                        if (number > 0) return false;
+                    }
+                    return true;
+                }).size());
+        //6.3.2
+
+        //6.3.3
+        System.out.println("Все строки: " + GenericMethods.reduce(words, "", String::concat));
+        System.out.println("Сумма чисел: " + GenericMethods.reduce(values, 0, Integer::sum));
+        List<List<Integer>> nested = List.of(List.of(1, 2), List.of(3), List.of(4, 5));
+        List<Integer> sizes = GenericMethods.map(nested, List::size);
+        System.out.println("Всего элементов: " + GenericMethods.reduce(sizes, 0, Integer::sum));
+        System.out.println("Сумма пустого списка: "
+                + GenericMethods.reduce(List.<Integer>of(), 0, Integer::sum));
+        //6.3.3
+
+        //6.3.4
+        List<List<Integer>> bySign = GenericMethods.collect(values,
+                () -> new ArrayList<>(List.of(new ArrayList<Integer>(), new ArrayList<Integer>())),
+                (groups, number) -> groups.get(number >= 0 ? 0 : 1).add(number));
+        System.out.println("По знаку: " + bySign);
+
+        List<String> wordsByLength = List.of("qwerty", "asdfg", "zx", "qw");
+        List<List<String>> byLength = GenericMethods.collect(wordsByLength,
+                ArrayList::new, (groups, word) -> {
+                    for (List<String> group : groups) {
+                        if (group.get(0).length() == word.length()) {
+                            group.add(word);
+                            return;
+                        }
+                    }
+                    List<String> group = new ArrayList<>();
+                    group.add(word);
+                    groups.add(group);
+                });
+        System.out.println("По длине: " + byLength);
+
+        Set<String> unique = GenericMethods.collect(
+                List.of("qwerty", "asdfg", "qwerty", "qw"),
+                LinkedHashSet::new, Set::add);
+        System.out.println("Без повторений: " + unique);
+        //6.3.4
     }
 
     private static void printTaken(Box<Integer> box) {
