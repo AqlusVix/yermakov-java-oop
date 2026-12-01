@@ -56,6 +56,33 @@ public class City {
     }
 
     @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof City city)) return false;
+        if (routes.size() != city.routes.size()) return false;
+        for (Route route : routes) {
+            boolean found = false;
+            for (Route candidate : city.routes) {
+                if (route.getDestination() == candidate.getDestination()) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) return false;
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        for (Route route : routes) {
+            hash += System.identityHashCode(route.getDestination());
+        }
+        return hash;
+    }
+
+    @Override
     public String toString() {
         return name + ": " + routes;
     }

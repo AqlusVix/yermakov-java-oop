@@ -2,6 +2,7 @@ package student;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Student {
     private String name;
@@ -79,6 +80,19 @@ public class Student {
             }
         }
         return true;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Student student)) return false;
+        return Objects.equals(name, student.name)
+                && Double.compare(getAverageGrade(), student.getAverageGrade()) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, getAverageGrade());
     }
 
     @Override

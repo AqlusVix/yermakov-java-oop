@@ -83,6 +83,18 @@ public final class Fraction extends Number {
     }
 
     @Override
+    public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Fraction fraction)) return false;
+        return numerator == fraction.numerator && denominator == fraction.denominator;
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * numerator + denominator;
+    }
+
+    @Override
     public String toString() {
         return numerator + "/" + denominator;
     }

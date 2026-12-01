@@ -169,5 +169,29 @@ public class Main {
         System.out.println("Своя точка: " + ownPoint);
         System.out.println("Точка java.awt: " + awtPoint);
         //3.1.5
+
+        //5.1.2
+        System.out.println("Одинаковые точки: "
+                + new Point(1, 2).equals(new Point(1, 2)));
+        System.out.println("Одинаковые 3D точки: "
+                + new Point3D(1, 2, 3).equals(new Point3D(1, 2, 3)));
+        //5.1.2
+
+        //5.1.3
+        System.out.println("Обратные линии равны: "
+                + new Line(1, 2, 3, 4).equals(new Line(3, 4, 1, 2)));
+        //5.1.3
+
+        //5.1.4
+        List<Point> triangle = List.of(new Point(1, 2), new Point(3, 4), new Point(7, 8));
+        Polyline openTriangle = new Polyline(triangle);
+        ClosedPolyline closedTriangle = new ClosedPolyline(triangle);
+        Polyline explicitClosure = new Polyline(List.of(
+                new Point(1, 2), new Point(3, 4), new Point(7, 8), new Point(1, 2)));
+        System.out.println("Открытая равна замкнутой: "
+                + openTriangle.equals(closedTriangle));
+        System.out.println("Замкнутая равна явно замкнутой: "
+                + closedTriangle.equals(explicitClosure));
+        //5.1.4
     }
 }

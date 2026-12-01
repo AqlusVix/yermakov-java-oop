@@ -107,5 +107,12 @@ public class Main {
         System.out.println(result);
         System.out.println("Оценки первого после неудачи: " + first.getGrades());
         //4.2.3
+
+        //5.1.6
+        Student equalFirst = new Student("Иван", 4, 5);
+        Student equalSecond = new Student("Иван", 3, 5, 5, 5);
+        System.out.println("Студенты с одинаковым средним баллом равны: "
+                + equalFirst.equals(equalSecond));
+        //5.1.6
     }
 }

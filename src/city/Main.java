@@ -67,5 +67,15 @@ public class Main {
         twoWay.addRoute(anotherTwoWay, 4);
         System.out.println("Два двусторонних города: " + twoWay + "; " + anotherTwoWay);
         //2.1.3
+
+        //5.1.5
+        City sameRoads = new City("Обычный", List.of(
+                new Route(a, 100), new Route(b, 200)));
+        TwoWayCity sameRoadsBothWays = new TwoWayCity("Двусторонний");
+        sameRoadsBothWays.addRoute(b, 1);
+        sameRoadsBothWays.addRoute(a, 2);
+        System.out.println("Города с одинаковыми направлениями равны: "
+                + sameRoads.equals(sameRoadsBothWays));
+        //5.1.5
     }
 }

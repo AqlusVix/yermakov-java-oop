@@ -35,5 +35,10 @@ public class Main {
         System.out.println("Как int: " + number.intValue());
         System.out.println("Как double: " + number.doubleValue());
         //2.2.2
+
+        //5.1.1
+        System.out.println("Одинаковые дроби: "
+                + new Fraction(1, 2).equals(new Fraction(2, 4)));
+        //5.1.1
     }
 }

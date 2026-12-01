@@ -17,6 +17,16 @@ public final class Point3D extends Point {
     }
 
     @Override
+    public boolean equals(Object other) {
+        return super.equals(other) && z == ((Point3D) other).z;
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * super.hashCode() + z;
+    }
+
+    @Override
     public String toString() {
         return "{" + getX() + ";" + getY() + ";" + z + "}";
     }
